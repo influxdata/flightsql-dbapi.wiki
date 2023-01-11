@@ -1,3 +1,5 @@
+## Installation
+
 1. **(flightsql-dbapi)** Run `make` to build `flightsql-dbapi` to yield `dist/flightsql_dbapi-<VERSION>.tar.gz`.
 1. **(flightsql-dbapi)** Start an HTTP server in your `flightsql-dbapi` repository so Superset can download it:
     ```shell
@@ -21,3 +23,16 @@
     ```
 
 Any changes to `flightsql-dbapi` will need a rebuild (`make`) and Superset will need to be stopped and restarted.
+
+## Connecting to an upstream server
+
+1. Log into the server at `http://localhost:8088` with the credentials `admin`/`admin`.
+1. Add a Database Connection of type "Other" with the following DSN:
+
+   ```
+   datafusion+flightsql://user:pass@host:port[?token=<token>]
+   ```
+
+## Vendor Specific DSNs
+
+- **InfluxDB IOx:** `datafusion+flightsql://host:443?token=<influxdb-token>&bucket-name=<bucket-name>`
