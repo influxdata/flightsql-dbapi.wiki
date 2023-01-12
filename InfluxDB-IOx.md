@@ -8,7 +8,7 @@ InfluxDB IOx requires `bucket-name` or `bucket-id` to be presented as gRPC metad
 from flightsql import FlightSQLClient
 
 client = FlightSQLClient(
-  host="",
+  host="eu-central-1-1.aws.cloud2.influxdata.com",
   token="INFLUXDBTOKEN",
   metadata={"bucket-name": "_tasks"},
 )
@@ -22,7 +22,7 @@ Same as [Directly with Client](#directly-with-client), but passing the `client` 
 from flightsql import FlightSQLClient, connect
 
 client = FlightSQLClient(
-  host="",
+  host="eu-central-1-1.aws.cloud2.influxdata.com",
   token="INFLUXDBTOKEN",
   metadata={"bucket-name": "_tasks"},
 )
@@ -35,5 +35,5 @@ conn = connect(client)
 import flightsql.sqlalchemy
 from sqlalchemy.engine import create_engine
 
-engine = create_engine("datafusion+flightsql://...:443?token=INFLUXDBTOKEN&bucket-name=_tasks")
+engine = create_engine("datafusion+flightsql://eu-central-1-1.aws.cloud2.influxdata.com:443?token=INFLUXDBTOKEN&bucket-name=_tasks")
 ```
