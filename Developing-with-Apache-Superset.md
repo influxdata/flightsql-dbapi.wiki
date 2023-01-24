@@ -7,7 +7,7 @@
 1. Within the Superset repository create the following file:
     ```
     # docker/requirements-local.txt
-    https://github.com/influxdata/flightsql-dbapi/tarball/main#egg=flightsql-dbapi
+    flightsql-dbapi
     ```
 
     This file instructs Superset to download and install our Python package in all running containers.
